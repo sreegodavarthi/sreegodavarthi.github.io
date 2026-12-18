@@ -1,1246 +1,525 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-    <meta name="author" content="Sree Godavarthi">
-    <meta name="description" content="Sree Godavarthi - Software Engineer | Welcome to my page!">
-    <meta name="keywords" content="Sree Godavarthi">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sree Godavarthi — Senior Software Engineer</title>
+  <meta name="description" content="Sree Godavarthi — Senior Software Engineer at Microsoft building high-scale web SDKs, video advertising platforms, browser security, and front-end infrastructure.">
+  <link rel="icon" href="images/site/fav-icon.png">
+  <link rel="apple-touch-icon" href="images/site/apple-touch-icon.png">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0b5cad;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
-    <title>Sree Godavarthi - Software Engineer</title>
-    <link rel="icon" href="images/site/titleIcon.png">
+    /* Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+      letter-spacing: -0.2px;
+    }
+    .brand:hover { text-decoration: none; color: var(--accent); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+    .nav-cta {
+      background: var(--accent);
+      color: #fff !important;
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+    .nav-cta:hover { opacity: 0.92; text-decoration: none; }
 
-    <!--APPLE TOUCH ICON-->
-    <link rel="apple-touch-icon" href="images/site/titleIcon.png">
+    /* Layout */
+    main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
 
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 36px 40px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 32px;
+      line-height: 1.15;
+      letter-spacing: -0.6px;
+    }
+    .subtitle {
+      margin: 0 0 14px;
+      font-size: 16px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .bio {
+      margin: 0 0 22px;
+      color: #334155;
+      font-size: 15.5px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.primary:hover { opacity: 0.92; color: #fff; }
 
-    <!-- GOOGLE FONT -->
-    <link href='https://fonts.googleapis.com/css?family=Raleway:500' rel='stylesheet' type='text/css'>
-    <link href='https://fonts.googleapis.com/css?family=Muli' rel='stylesheet' type='text/css'>
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .stat-num {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
 
+    /* Sections */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .sec-head::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
 
-    <!-- MATERIAL ICON FONT -->
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <!-- FONT AWESOME -->
-    <link href="stylesheets/vendors/font-awesome.min.css" rel="stylesheet">
+    /* Experience cards */
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px 28px;
+    }
+    .card.featured { border-left: 4px solid var(--accent); }
+    .role-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .company { font-size: 18px; font-weight: 700; color: var(--text); }
+    .meta { font-size: 13.5px; color: var(--muted); font-weight: 500; }
+    .role-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 14px;
+    }
+    .card ul { margin: 0; padding-left: 18px; }
+    .card li { margin: 0 0 8px; color: #334155; }
+    .card li:last-child { margin-bottom: 0; }
+    .card li strong { color: var(--text); }
 
+    .earlier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .mini-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .mini-card .co { font-weight: 700; font-size: 14.5px; color: var(--text); }
+    .mini-card .ro { font-size: 13px; color: var(--accent); font-weight: 600; margin: 2px 0; }
+    .mini-card .dt { font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+    .mini-card p { margin: 0; font-size: 13px; color: #475569; line-height: 1.45; }
 
-    <!-- ANIMATION -->
-    <link href="stylesheets/vendors/animate.min.css" rel="stylesheet">
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .skill-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .skill-group h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      font-size: 13px;
+      font-weight: 500;
+      color: #1e293b;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
 
-    <!-- MAGNIFICENT POPUP -->
-    <link href="stylesheets/vendors/magnific-popup.css" rel="stylesheet">
+    /* Education */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+    }
+    .edu-card .school { font-weight: 700; font-size: 15.5px; }
+    .edu-card .degree { color: var(--accent); font-weight: 600; font-size: 14px; margin: 3px 0; }
+    .edu-card .loc { font-size: 13px; color: var(--muted); }
 
-    <!-- SWIPER -->
-    <link href="stylesheets/vendors/swiper.min.css" rel="stylesheet">
+    /* Footer / Contact */
+    .contact-card {
+      background: linear-gradient(135deg, #0b5cad 0%, #094584 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 28px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .contact-card h2 { margin: 0 0 4px; font-size: 20px; }
+    .contact-card p { margin: 0; color: #dbeafe; font-size: 14.5px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .contact-links a {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .contact-links a:hover { background: #fff; color: var(--accent); text-decoration: none; }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding-bottom: 12px;
+    }
 
-
-    <!-- MATERIALIZE -->
-    <link href="stylesheets/vendors/materialize.css" rel="stylesheet">
-    <!-- BOOTSTRAP -->
-    <link href="stylesheets/vendors/bootstrap.min.css" rel="stylesheet">
-
-
-    <!-- CUSTOM STYLE -->
-    <link href="stylesheets/style.css" id="switch_style" rel="stylesheet">
-
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-109693420-1"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-        gtag('js', new Date());
-
-        gtag('config', 'UA-109693420-1');
-    </script>
+    @media (max-width: 780px) {
+      .hero { padding: 26px 22px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .skills-grid, .edu-grid, .earlier-grid { grid-template-columns: 1fr; }
+      .card { padding: 20px; }
+    }
+  </style>
 </head>
-
 <body>
 
-
-    <!--==========================================
-                  PRE-LOADER
-===========================================-->
-    <div id="loading">
-        <div id="loading-center">
-            <div id="loading-center-absolute">
-                <div class="box-holder animated bounceInDown">
-                    <span class="load-box">
-                        <span class="box-inner"></span>
-                    </span>
-                </div>
-                <!-- NAME & STATUS -->
-                <div class="text-holder text-center">
-                    <h2>Sree Godavarthi</h2>
-                    <h6>Software Engineer</h6>
-                </div>
-            </div>
-        </div>
+  <nav class="nav" aria-label="Primary">
+    <div class="nav-inner">
+      <a class="brand" href="#about">Sree Godavarthi</a>
+      <div class="nav-links">
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="files/Resume_Sree.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      </div>
     </div>
+  </nav>
 
-    <!--==========================================
-                    HEADER
-===========================================-->
-    <header id="home">
-        <nav id="theMenu" class="menu">
-
-            <!--MENU-->
-            <div id="menu-options" class="menu-wrap">
-
-                <!--PERSONAL LOGO-->
-                <div class="logo-flat">
-                    <img alt="personal-logo" class="img-responsive" src="images/profile/logo.png" loading="lazy">
-                    <!-- <img alt="profile-image" class="img-responsive" src="images/profile/mobile.jpg"> -->
-                </div>
-                <br>
-
-                <!--OPTIONS-->
-                <a href="#home">
-                    <i class="title-icon fa fa-user"></i>Home</a>
-                <a href="#about">
-                    <i class="title-icon fa fa-dashboard"></i>About</a>
-                <a href="#experience">
-                    <i class="title-icon fa fa-suitcase"></i>Experience</a>
-                <a href="#skills">
-                    <i class="title-icon fa fa-sliders"></i>Skills</a>
-                <a href="#education">
-                    <i class="title-icon fa fa-graduation-cap"></i>Education</a>
-                <a href="#portfolios">
-                    <i class="title-icon fa fa-archive"></i>Portfolio</a>
-                <!-- <a href="#testimonials"><i class="title-icon fa fa-users"></i>Testimonials</a> -->
-                <a href="#pricing-table">
-                    <i class="title-icon fa fa-cloud"></i>Tech Stuff</a>
-                <a href="#interest">
-                    <i class="title-icon fa fa-heart"></i>Interest</a>
-                <!-- <a href="#blog"><i class="title-icon fa fa-pencil-square"></i>Blog</a> -->
-                <a href="#contact">
-                    <i class="title-icon fa fa-envelope"></i>Contact</a>
-            </div>
-
-            <!-- MENU BUTTON -->
-            <div id="menuToggle">
-                <div class="toggle-normal">
-                    <i class="material-icons top-bar">remove</i>
-                    <i class="material-icons middle-bar">remove</i>
-                    <i class="material-icons bottom-bar">remove</i>
-                </div>
-            </div>
-        </nav>
-
-        <!--HEADER BACKGROUND-->
-        <div class="header-background section"></div>
-
-    </header>
-
-
-    <!--==========================================
-                   V-CARD
-===========================================-->
-    <div id="v-card-holder" class="section">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
-
-                    <!-- V-CARD -->
-                    <div id="v-card" class="card">
-
-                        <!-- PROFILE PICTURE -->
-                        <div id="profile" class="right">
-                            <img alt="profile-image" class="img-responsive hidden-xs"
-                                src="images/profile/desktop-min.jpg" loading="lazy">
-                            <img alt="profile-image" class="img-responsive visible-xs"
-                                src="images/profile/mobile-min.jpeg" loading="lazy">
-                            <div class="slant"></div>
-
-                            <!--EMPTY PLUS BUTTON-->
-                            <!-- <div class="btn-floating btn-large add-btn"><i class="material-icons">add</i></div> -->
-
-                            <!--VIDEO PLAY BUTTON-->
-                            <!--<div id="button-holder" class="btn-holder">
-                                    <div id="play-btn" class="btn-floating btn-large btn-play">s
-                                        <i id="icon-play" class="material-icons">play_arrow</i>
-                                    </div>
-                                </div>-->
-                        </div>
-                        <!--VIDEO CLOSE BUTTON-->
-                        <!--<div id="close-btn" class="btn-floating icon-close">
-                                <i class="fa fa-close"></i>
-                             </div>-->
-
-                        <div class="card-content">
-
-                            <!-- NAME & STATUS -->
-                            <div class="info-headings">
-                                <h4 class="text-capitalize left">Sree Godavarthi</h4>
-                                <h6 class="text-capitalize left">Software Engineer</h6>
-                            </div>
-
-                            <!-- CONTACT INFO -->
-                            <div class="infos">
-                                <ul class="profile-list">
-                                    <li class="clearfix">
-                                        <span class="title">
-                                            <i class="material-icons">email</i>
-                                        </span>
-                                        <span class="content">sreecsu@gmail.com</span>
-                                    </li>
-                                    <li class="clearfix">
-                                        <span class="title">
-                                            <i class="material-icons">language</i>
-                                        </span>
-                                        <span class="content">sreegodavarthi.github.io</span>
-                                    </li>
-                                    <!-- <li class="clearfix">
-                                        <span class="title"><i class="fa fa-skype" aria-hidden="true"></i></span>
-                                        <span class="content">yourusername@skype.com</span>
-                                    </li> -->
-                                    <li class="clearfix">
-                                        <span class="title">
-                                            <i class="material-icons">phone</i>
-                                        </span>
-                                        <span class="content">+1 (970) - 237 - 0812</span>
-                                    </li>
-                                    <li class="clearfix">
-                                        <span class="title">
-                                            <i class="material-icons">place</i>
-                                        </span>
-                                        <span class="content">Charlotte, NC</span>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <!--LINKS-->
-                            <div class="links">
-                                <!-- FACEBOOK-->
-                                <a href="https://www.facebook.com/sree.godavarthi11 " target="_blank" id="first_one"
-                                    class="social btn-floating indigo" title="Facebook">
-                                    <i class="fa fa-facebook"></i>
-                                </a>
-                                <!-- TWITTER-->
-                                <a href="https://twitter.com/sreecsu" target="_blank" class="social  btn-floating blue"
-                                    title="Twitter">
-                                    <i class="fa fa-twitter"></i>
-                                </a>
-                                <!-- LINKEDIN-->
-                                <a href="https://www.linkedin.com/in/sreegodavarthi" target="_blank"
-                                    class="social  btn-floating blue darken-3" title="LinkedIn">
-                                    <i class="fa fa-linkedin"></i>
-                                </a>
-                                <!-- GITHUB-->
-                                <a href="https://github.com/sreegodavarthi" target="_blank"
-                                    class="social  btn-floating black" title="GitHub">
-                                    <i class="fa fa-github"></i>
-                                </a>
-                            </div>
-                        </div>
-                        <!--HTML 5 VIDEO-->
-                        <!-- <video id="html-video" class="video" poster="images/poster/poster.jpg" controls>
-                        <source src="videos/........" type="video/webm">
-                        <source src="videos/..........." type="video/mp4">
-                    </video>-->
-
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!--==========================================
-                   ABOUT
-===========================================-->
-    <div id="about" class="section">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                    <!-- DETAILS -->
-                    <div id="about-card" class="card">
-                        <div class="card-content">
-                            <!-- ABOUT PARAGRAPH -->
-                            <p>
-                                Hello! I’m Sree Godavarthi, Software Engineer with 6+ years of professional experience in all
-                                stages of the development cycle for dynamic web projects in Point of Sale, E-Commerce and Financial
-                                Services. Have in-depth knowledge in advanced HTML5, CSS3,
-                                JavaScript, React/Redux, Redux Saga, ES6, jQuery, Bootstrap, NodeJS, Styled Components, CSS
-                                Preprocessors SASS/LESS, Web Content Accessibility Guidelines(WCAG) and RESTful Web
-                                Services.</p>
-                            <br>
-                            <p>I am a motivated individual who likes to learn new things and is a quick learner. I am
-                                very passionate and enthusiastic about creating constructive and efficient solutions. I
-                                believe that having an open mind can help you remain
-                                creative and grasp ideas from any subject to implement it in your field!
-                            </p>
-                        </div>
-
-                        <!-- BUTTONS -->
-                        <div id="about-btn" class="card-action">
-                            <div class="about-btn">
-                                <!-- DOWNLOAD CV BUTTON -->
-                                <a href="files/Resume_Sree.pdf" target="_blank" class="btn waves-effect">Download
-                                    Resume</a>
-                                <!-- CONTACT BUTTON -->
-                                <a href="#contact" class="btn waves-effect">Contact Me</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!--==========================================
-                   EXPERIENCE
-===========================================-->
-    <section id="experience" class="section">
-        <div class="container">
-            <!-- SECTION TITLE -->
-            <div class="section-title">
-                <h4 class="text-uppercase text-center">
-                    <img src="images/icons/layers.png" alt="demo" loading="lazy">Experience</h4>
-            </div>
-
-            <div id="timeline-experience">
-
-            <!-- Microsoft -->
-                <div class="timeline-block">
-                    <!-- DOT -->
-                    <div class="timeline-dot">
-                        <h6>S</h6>
-                    </div>
-                    <!-- TIMELINE CONTENT -->
-                    <div class="card timeline-content">
-                        <div class="card-content">
-                            <!-- TIMELINE TITLE -->
-                            <h6 class="timeline-title">Software Engineer II</h6>
-                            <!-- TIMELINE TITLE INFO -->
-                            <div class="timeline-info">
-                                <h6>
-                                    <small>Microsoft, Charlotte, NC</small>
-                                </h6>
-                                <h6>
-                                    <small>Nov 21 - Current</small>
-                                </h6>
-                            </div>
-                            <!-- TIMELINE PARAGRAPH -->
-
-                            <!-- <br> -->
-                            <!-- BUTTON TRIGGER MODAL -->
-                            <!-- <a href="#" class="modal-dot" data-toggle="modal" data-target="#myModal-4">
-                                                            <i class="fa fa-ellipsis-h" aria-hidden="true"></i>
-                                                        </a> -->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Lowe's -->
-                <div class="timeline-block">
-                    <!-- DOT -->
-                    <div class="timeline-dot">
-                        <h6>S</h6>
-                    </div>
-                    <!-- TIMELINE CONTENT -->
-                    <div class="card timeline-content">
-                        <div class="card-content">
-                            <!-- TIMELINE TITLE -->
-                            <h6 class="timeline-title">Software Engineer</h6>
-                            <!-- TIMELINE TITLE INFO -->
-                            <div class="timeline-info">
-                                <h6>
-                                    <small>Lowe's Companies Inc., Charlotte, NC</small>
-                                </h6>
-                                <h6>
-                                    <small>Sep 18 - Nov 21</small>
-                                </h6>
-                            </div>
-                            <!-- TIMELINE PARAGRAPH -->
-                            <p>
-                                • Developed state-of-the-art point of sale application that transacts up to 13 million sales/week running over 15000 registers across 1800 Lowe’s stores. </br>
-                                • Worked on the emulator program that helped developers write automation tests, reduce manual lab testing and work seamlessly during COVID crises. </br>
-                                • Created omnia-logger library to efficiently log data to multiple downstream applications.</br>
-                                • Defined application logging strategy and created interactive dashboards in Splunk and Kibana to provide real-time business metrics for the product team.</br>
-                                • Developed interactive web experiences leveraging React.js, Redux as middleware.</br>
-                            </p>
-
-                            <!-- BUTTON TRIGGER MODAL -->
-                            <!-- <a href="#" class="modal-dot" data-toggle="modal" data-target="#myModal-4">
-                                                            <i class="fa fa-ellipsis-h" aria-hidden="true"></i>
-                                                        </a> -->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- SapientRazorfish -->
-                <div class="timeline-block">
-                    <!-- DOT -->
-                    <div class="timeline-dot">
-                        <h6>S</h6>
-                    </div>
-                    <!-- TIMELINE CONTENT -->
-                    <div class="card timeline-content">
-                        <div class="card-content">
-                            <!-- TIMELINE TITLE -->
-                            <h6 class="timeline-title">Senior UI Engineer</h6>
-                            <!-- TIMELINE TITLE INFO -->
-                            <div class="timeline-info">
-                                <h6>
-                                    <small>SapientRazorfish, New York, NY</small>
-                                </h6>
-                                <h6>
-                                    <small>Mar 18 - Aug 18</small>
-                                </h6>
-                            </div>
-                            <!-- TIMELINE PARAGRAPH -->
-                            <p>
-                                • Developed reusable components and built a mobile-first responsive e-commerce website running on WCS. </br>
-                                • Involved in all aspects of front-end development, from making pixel-perfect sites to integrating code with backend systems using IBM WCS. </br>
-                                • Built cross-browser functional responsive web pages that are more user-interactive using jQuery plugins for Lightbox, Drag and Drop, and AutoComplete features. </br>
-                            </p>
-                            <br>
-                            <a href="https://izod.partnerbrands.com/en"
-                                target="_blank">https://izod.partnerbrands.com/en</a>
-                            <!-- BUTTON TRIGGER MODAL -->
-                            <!-- <a href="#" class="modal-dot" data-toggle="modal" data-target="#myModal-4">
-                                                        <i class="fa fa-ellipsis-h" aria-hidden="true"></i>
-                                                    </a> -->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Newell -->
-                <div class="timeline-block">
-                    <!-- DOT -->
-                    <div class="timeline-dot">
-                        <h6>U</h6>
-                    </div>
-                    <!-- TIMELINE CONTENT -->
-                    <div class="card timeline-content">
-                        <div class="card-content">
-                            <!-- TIMELINE TITLE -->
-                            <h6 class="timeline-title">UI Engineer</h6>
-                            <!-- TIMELINE TITLE INFO -->
-                            <div class="timeline-info">
-                                <h6>
-                                    <small>Newell Brands, Hoboken, NJ</small>
-                                </h6>
-                                <h6>
-                                    <small>Mar 17 - Feb 18</small>
-                                </h6>
-                            </div>
-                            <!-- TIMELINE PARAGRAPH -->
-                            <p>
-                                • Revamped UI and web app interface for a customer-facing e-commerce site with an estimated 200,000+ unique visitors per month. </br>
-                                • Automated image optimization using Imagemin, Gulp, and minified JS, CSS resulting in reduced page load times by up to 30%.</br>
-                                • Responsible for maintaining W3C Web Standards, Web Content Accessibility Guidelines (WCAG), and ADA compliance across the website.</br>
-                            </p>
-                            <br>
-                            <a href="https://www.parkerpen.com/" target="_blank">https://www.parkerpen.com</a>
-                            <!-- BUTTON TRIGGER MODAL -->
-                            <!-- <a href="#" class="modal-dot" data-toggle="modal" data-target="#myModal-4">
-                                    <i class="fa fa-ellipsis-h" aria-hidden="true"></i>
-                                </a> -->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- American Express -->
-                <div class="timeline-block">
-                    <!-- DOT -->
-                    <div class="timeline-dot">
-                        <h6>U</h6>
-                    </div>
-                    <!-- TIMELINE CONTENT -->
-                    <div class="card timeline-content">
-                        <div class="card-content">
-                            <!-- TIMELINE TITLE -->
-                            <h6 class="timeline-title">UI Engineer</h6>
-                            <!-- TIMELINE TITLE INFO -->
-                            <div class="timeline-info">
-                                <h6>
-                                    <small>American Express, Phoenix, AZ</small>
-                                </h6>
-                                <h6>
-                                    <small>May 16 - Mar 17</small>
-                                </h6>
-                            </div>
-                            <!-- TIMELINE PARAGRAPH -->
-                            <p>
-                                <b>APaaS – HiROC</b>
-                            </p>
-                            <p>
-                                • Built official website as part of the Data as a Service (DaaS) project that enables the business user to reach out to high transaction merchants as a payment mode. </br>
-                                • Coded dynamic and responsive UI web pages using HTML5, CSS3, JavaScript, JQuery, Bootstrap, and AngularJS, Node.js.</br>
-                                • Worked with cross-browser compatibility issues to ensure the smooth running of the application and all its features on different browsers.</br>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Colorado State University -->
-                <div class="timeline-block">
-                    <!-- DOT -->
-                    <div class="timeline-dot">
-                        <h6>G</h6>
-                    </div>
-                    <!-- TIMELINE CONTENT -->
-                    <div class="card timeline-content">
-                        <div class="card-content">
-                            <!-- TIMELINE TITLE -->
-                            <h6 class="timeline-title">Graduate Teaching Assistant</h6>
-                            <!-- TIMELINE TITLE INFO -->
-                            <div class="timeline-info">
-                                <h6>
-                                    <small>Colorado State University, Fort Collins, CO</small>
-                                </h6>
-                                <h6>
-                                    <small>Aug 14 - Dec 15</small>
-                                </h6>
-                            </div>
-                            <!-- TIMELINE PARAGRAPH -->
-                            <p>
-                                Responsibilities included grading assignments and exams, holding weekly office hours, and preparing study material.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <main>
+    <section class="hero" id="about">
+      <span class="eyebrow">Senior Software Engineer &middot; Charlotte, NC</span>
+      <h1>Sree Godavarthi</h1>
+      <p class="subtitle">Web SDKs, Video Advertising Platforms &amp; Front-End Architecture at Microsoft</p>
+      <p class="bio">
+        Senior Software Engineer with 10+ years of experience building high-scale web SDKs, video advertising players, browser security sandboxes, and observability platforms. Currently leading core Ad SDK initiatives at Microsoft across MSN, Outlook, and Windows — previously led front-end delivery for Lowe's Point-of-Sale checkout across 15,000+ registers.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="files/Resume_Sree.pdf" target="_blank" rel="noopener">Download Resume</a>
+        <a class="btn" href="https://www.linkedin.com/in/sreegodavarthi/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/sreegodavarthi" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="mailto:sreecsu@gmail.com">sreecsu@gmail.com</a>
+      </div>
     </section>
 
-
-    <!--==========================================
-                   SKILLS
-===========================================-->
-    <section id="skills" class="section">
-        <div class="container">
-            <!-- SECTION TITLE -->
-            <div class="section-title">
-                <h4 class="text-uppercase text-center">
-                    <img src="images/icons/mixer.png" alt="demo" loading="lazy">Skills</h4>
-            </div>
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
-                    <div id="skills-card" class="card">
-                        <div class="card-content">
-                            <div class="row">
-                                <div class="col-md-4 col-sm-4 col-xs-12">
-                                    <!-- FIRST SKILL SECTION -->
-                                    <div class="skills-title">
-                                        <h6 class="text-center"></h6>
-                                    </div>
-                                    <!-- FIRST SKILL BAR -->
-                                    <div class="skillbar" data-percent="90%">
-                                        <div class="skillbar-title">
-                                            <span>HTML5</span>
-                                        </div>
-                                        <div class="skillbar-bar"></div>
-                                        <div class="skill-bar-percent">90%</div>
-                                    </div>
-                                    <!-- SECOND SKILL BAR  -->
-                                    <div class="skillbar" data-percent="90%">
-                                        <div class="skillbar-title">
-                                            <span>CSS3</span>
-                                        </div>
-                                        <div class="skillbar-bar"></div>
-                                        <div class="skill-bar-percent">90%</div>
-                                    </div>
-                                    <!-- THIRD SKILL BAR  -->
-                                    <div class="skillbar" data-percent="80%">
-                                        <div class="skillbar-title">
-                                            <span>JavaScript</span>
-                                        </div>
-                                        <div class="skillbar-bar"></div>
-                                        <div class="skill-bar-percent">90%</div>
-                                    </div>
-                                    <!-- FOURTH SKILL BAR  -->
-                                    <div class="skillbar" data-percent="80%">
-                                        <div class="skillbar-title">
-                                            <span>jQuery</span>
-                                        </div>
-                                        <div class="skillbar-bar"></div>
-                                        <div class="skill-bar-percent">90%</div>
-                                    </div>
-                                </div>
-
-
-                                <div class="col-md-4 col-sm-4 col-xs-12">
-                                    <!-- SECOND SKILL SECTION -->
-                                    <!-- <div class="skills-title">
-                                        <h6 class="text-center">Professional</h6>
-                                    </div> -->
-                                    <!-- FIRST SKILL BAR -->
-                                    <div class="skillbar" data-percent="80%">
-                                        <div class="skillbar-title">
-                                            <span>React/Redux</span>
-                                        </div>
-                                        <div class="skillbar-bar"></div>
-                                        <div class="skill-bar-percent">80%</div>
-                                    </div>
-                                    <!-- SECOND SKILL BAR  -->
-                                    <div class="skillbar" data-percent="80%">
-                                        <div class="skillbar-title">
-                                            <span>Angular</span>
-                                        </div>
-                                        <div class="skillbar-bar"></div>
-                                        <div class="skill-bar-percent">80%</div>
-                                    </div>
-                                    <!-- THIRD SKILL BAR  -->
-                                    <div class="skillbar" data-percent="75%">
-                                        <div class="skillbar-title">
-                                            <span>NodeJS</span>
-                                        </div>
-                                        <div class="skillbar-bar"></div>
-                                        <div class="skill-bar-percent">75%</div>
-                                    </div>
-                                    <!-- FOURTH SKILL BAR  -->
-                                    <div class="skillbar" data-percent="75%">
-                                        <div class="skillbar-title">
-                                            <span>Jest, Enzyme, Cypress</span>
-                                        </div>
-                                        <div class="skillbar-bar"></div>
-                                        <div class="skill-bar-percent">90%</div>
-                                    </div>
-                                </div>
-
-
-                                <div class="col-md-4 col-sm-4 col-xs-12">
-                                    <!-- THIRD SKILL SECTION -->
-                                    <!-- <div class="skills-title">
-                                        <h6 class="text-center">Software</h6>
-                                    </div> -->
-                                    <!-- FIRST SKILL BAR -->
-                                    <div class="skillbar" data-percent="80%">
-                                        <div class="skillbar-title">
-                                            <span>Splunk, Kibana</span>
-                                        </div>
-                                        <div class="skillbar-bar"></div>
-                                        <div class="skill-bar-percent">75%</div>
-                                    </div>
-                                    <!-- SECOND SKILL BAR  -->
-                                    <div class="skillbar" data-percent="75%">
-                                        <div class="skillbar-title">
-                                            <span>UX Design</span>
-                                        </div>
-                                        <div class="skillbar-bar"></div>
-                                        <div class="skill-bar-percent">75%</div>
-                                    </div>
-                                    <!-- THIRD SKILL BAR  -->
-                                    <div class="skillbar" data-percent="80%">
-                                        <div class="skillbar-title">
-                                            <span>Styled Components</span>
-                                        </div>
-                                        <div class="skillbar-bar"></div>
-                                        <div class="skill-bar-percent">80%</div>
-                                    </div>
-                                    <!-- FOURTH SKILL BAR  -->
-                                    <div class="skillbar" data-percent="90%">
-                                        <div class="skillbar-title">
-                                            <span>WCAG, Accessibility</span>
-                                        </div>
-                                        <div class="skillbar-bar"></div>
-                                        <div class="skill-bar-percent">90%</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section class="stats" aria-label="Career highlights">
+      <div class="stat">
+        <div class="stat-num">10+ Years</div>
+        <div class="stat-label">Web SDK, Front-End &amp; Platform Engineering</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">Microsoft</div>
+        <div class="stat-label">Senior Software Engineer (2021 &ndash; Present)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">15,000+</div>
+        <div class="stat-label">POS Registers Deployed Across 1,800+ Lowe's Stores</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">M.S.</div>
+        <div class="stat-label">Computer Engineering, Colorado State University</div>
+      </div>
     </section>
 
-    <!--==========================================
-                   EDUCATION
-===========================================-->
-    <section id="education" class="section">
-        <div class="container">
-            <!-- SECTION TITLE -->
-            <div class="section-title">
-                <h4 class="text-uppercase text-center">
-                    <img src="images/icons/book.png" alt="demo" loading="lazy">Education</h4>
-            </div>
+    <section id="experience">
+      <div class="sec-head"><h2>Experience</h2></div>
+      <div class="stack">
 
-            <div id="timeline-education">
+        <article class="card featured">
+          <div class="role-head">
+            <span class="company">Microsoft</span>
+            <span class="meta">Dec 2021 &ndash; Present &middot; Charlotte, NC</span>
+          </div>
+          <p class="role-title">Senior Software Engineer &mdash; Microsoft Advertising (Ad SDKs &amp; Retail Media)</p>
+          <ul>
+            <li><strong>TypeScript Modernization &amp; CI Quality Gates:</strong> Led the end-to-end JavaScript-to-TypeScript migration of a flagship web ad SDK (60+ modules) with zero production regressions — eliminating all explicit <code>any</code> types and suppression directives, uncovering 20 latent runtime bugs, and building a config-driven CI regression ratchet adopted across the monorepo.</li>
+            <li><strong>Video Advertising &amp; Headless Playback:</strong> Embedded a modern HTML5 video ad player (VAST) into the core web SDK with a headless playback API so publisher apps render video ads seamlessly inside native feeds; migrated legacy video ad formats into a unified monorepo with automated cross-browser Playwright E2E and smoke coverage.</li>
+            <li><strong>Browser Security &amp; SafeFrame Isolation:</strong> Partnered across teams to restore cross-origin malicious-ad blocking inside sandboxed SafeFrame iframes with real-time anomaly alerting; tightened iframe sandbox permissions with usage telemetry and led security threat-model reviews for third-party web ad integrations.</li>
+            <li><strong>CDN, Experimentation &amp; Performance Observability:</strong> Migrated core SDK asset delivery to Azure Front Door with server-side A/B experimentation and per-placement flight attribution; built per-render blank-ad detection (browser paint signals, frame geometry, IntersectionObserver v2) and full-funnel latency and error dashboards (Azure Data Explorer / Data Factory); rolled out versioned CDN URLs across all monorepo SDKs.</li>
+            <li><strong>SDK Launches, Accessibility &amp; Engineering Leadership:</strong> Built and launched new self-serve publisher and display-renderer SDKs, standardized cross-SDK viewability and ad-verification rollouts, championed automated WCAG CI compliance across every SDK via Accessibility Insights, built AI developer tooling and led org-wide technical deep-dives, served as primary on-call incident commander, and conducted 14+ Senior SWE interviews.</li>
+            <li><strong>Retail Media (Earlier at Microsoft):</strong> Shipped bid-modifier, multi-timezone campaign scheduling, budget-pacing, and Fluent UI dashboard features for enterprise retail advertisers.</li>
+          </ul>
+        </article>
 
-                <!-- FIRST TIMELINE -->
-                <div class="timeline-block">
-                    <!-- DOT -->
-                    <div class="timeline-dot">
-                        <i class="fa fa-graduation-cap"></i>
-                    </div>
-                    <!-- TIMELINE CONTENT -->
-                    <div class="card timeline-content">
-                        <div class="card-content">
-                            <!-- TIMELINE TITLE -->
-                            <h6 class="timeline-title">Master of Science in Electrical and Computer Engineering</h6>
-                            <!-- TIMELINE TITLE INFO -->
-                            <div class="timeline-info">
-                                <h6>
-                                    <small>Colorado State University (CSU), Fort Collins, CO</small>
-                                </h6>
-                                <h6>
-                                    <small>Dec 2015</small>
-                                </h6>
-                            </div>
-                            <!-- TIMELINE PARAGRAPH -->
-                            <p>
-                                I completed my Masters from this prestigious institution with a GPA of 3.60.
-                            </p>
-                            <p>
-                                Coursework includes User Interface Design and Mobile App Development, Advanced Web
-                                Technologies, Data Structures, Algorithms and Analysis Design, Database Design, Software
-                                Testing Validation and Quality Assurance, Data mining and Data warehousing.
-                            </p>
-                            <!-- BUTTON TRIGGER MODAL -->
-                            <!-- <a href="#" class="modal-dot" data-toggle="modal" data-target="#myModal-1">
-                            <i class="fa fa-ellipsis-h" aria-hidden="true"></i>
-                        </a> -->
-                        </div>
-                    </div>
-                </div>
+        <article class="card">
+          <div class="role-head">
+            <span class="company">Lowe's Companies, Inc.</span>
+            <span class="meta">Sep 2018 &ndash; Nov 2021 &middot; Charlotte, NC</span>
+          </div>
+          <p class="role-title">Front-End Engineer (UI Lead) &mdash; Cart &amp; Checkout Point of Sale</p>
+          <ul>
+            <li>Core founding engineer on a 4-person proof-of-concept team that scaled to 50+ engineers; led a 10-developer onsite and offshore front-end team deploying the web POS checkout application across <strong>15,000+ registers in 1,800+ stores</strong>.</li>
+            <li>Built a hardware emulator UI enabling automated testing and rapid local development, reducing production release cycles from <strong>2 months to 2 weeks</strong>.</li>
+            <li>Refactored application state management with Redux-Saga for long-term maintainability and built a shared client-side telemetry logging library routing events across downstream systems.</li>
+          </ul>
+        </article>
 
-                <!-- SECOND TIMELINE -->
-                <div class="timeline-block">
-                    <!-- DOT -->
-                    <div class="timeline-dot">
-                        <i class="fa fa-graduation-cap"></i>
-                    </div>
-                    <!-- TIMELINE CONTENT -->
-                    <div class="card timeline-content">
-                        <div class="card-content">
-                            <!-- TIMELINE TITLE -->
-                            <h6 class="timeline-title">Bachelor of Technology in Electronics and Communication
-                                Engineering</h6>
-                            <!-- TIMELINE TITLE INFO -->
-                            <div class="timeline-info">
-                                <h6>
-                                    <small>Jawaharlal Nehru Technological University (JNTU), Kakinada, India</small>
-                                </h6>
-                                <h6>
-                                    <small>May 2013</small>
-                                </h6>
-                            </div>
-                            <!-- TIMELINE PARAGRAPH -->
-                            <p>
-                                I completed my Bachelors Degree from this esteemed university with a GPA of 3.80.
-                            </p>
-                            <p>
-                                Coursework includes C & Data Structures, Object Oriented Programming, Algorithms, Data
-                                Base, Microprocessors, Network Analysis, Data Mining, Mobile Computing, Digital
-                                Communication, Compilers.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- THIRD TIMELINE -->
-                <div class="timeline-block">
-                    <!-- DOT -->
-                    <div class="timeline-dot">
-                        <i class="fa fa-graduation-cap"></i>
-                    </div>
-                    <!-- TIMELINE CONTENT -->
-                    <div class="card timeline-content">
-                        <div class="card-content">
-                            <!-- TIMELINE TITLE -->
-                            <h6 class="timeline-title">Board of Intermediate Education</h6>
-                            <!-- TIMELINE TITLE INFO -->
-                            <div class="timeline-info">
-                                <h6>
-                                    <small>Narayana Junior College, Hyderabad, India</small>
-                                </h6>
-                                <h6>
-                                    <small>May 2009</small>
-                                </h6>
-                            </div>
-                            <!-- TIMELINE PARAGRAPH -->
-                            <p>
-                                Graduated 11th and 12th Standard with 95%
-                            </p>
-
-                        </div>
-                    </div>
-                </div>
-
-                <!-- FOURTH TIMELINE -->
-                <div class="timeline-block">
-                    <!-- DOT -->
-                    <div class="timeline-dot">
-                        <i class="fa fa-graduation-cap"></i>
-                    </div>
-                    <!-- TIMELINE CONTENT -->
-                    <div class="card timeline-content">
-                        <div class="card-content">
-                            <!-- TIMELINE TITLE -->
-                            <h6 class="timeline-title">State Board of Secondary Education</h6>
-                            <!-- TIMELINE TITLE INFO -->
-                            <div class="timeline-info">
-                                <h6>
-                                    <small>Bhashyam Public School, Guntur, India</small>
-                                </h6>
-                                <h6>
-                                    <small>May 2007</small>
-                                </h6>
-                            </div>
-                            <!-- TIMELINE PARAGRAPH -->
-                            <p>
-                                Graduated High School with 90%
-                            </p>
-
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+        <div class="earlier-grid" aria-label="Earlier experience">
+          <div class="mini-card">
+            <div class="co">SapientRazorfish</div>
+            <div class="ro">Senior UI Engineer</div>
+            <div class="dt">Mar 2018 &ndash; Aug 2018 &middot; New York, NY</div>
+            <p>Built mobile-first responsive e-commerce web components for PVH Heritage Brands (izod.com).</p>
+          </div>
+          <div class="mini-card">
+            <div class="co">Newell Brands</div>
+            <div class="ro">UI Developer</div>
+            <div class="dt">Mar 2017 &ndash; Feb 2018 &middot; Hoboken, NJ</div>
+            <p>Revamped parkerpen.com (200K+ monthly visitors), responsive email templates, and WCAG/ADA compliance.</p>
+          </div>
+          <div class="mini-card">
+            <div class="co">American Express</div>
+            <div class="ro">UI Developer</div>
+            <div class="dt">May 2016 &ndash; Mar 2017 &middot; Phoenix, AZ</div>
+            <p>Built responsive web UI (AngularJS, Node.js, HTML5/CSS3) for a merchant Data-as-a-Service platform.</p>
+          </div>
         </div>
+
+      </div>
     </section>
 
-    <!--==========================================
-                  PORTFOLIOS
-===========================================-->
-    <section id="portfolios" class="section">
-        <div class="container">
-            <!-- SECTION TITLE -->
-            <div class="section-title">
-                <h4 class="text-uppercase text-center">
-                    <img src="images/icons/safe.png" alt="demo" loading="lazy">Portfolio</h4>
-            </div>
-            <div id="portfolios-card" class="row">
-
-                <!--OPTIONS-->
-                <ul class="nav nav-tabs">
-                    <!--ALL CATEGORIES-->
-                    <!-- <li class="active waves-effect list-shuffle"><a id="all-sample" class="active" href="#all" data-toggle="tab">ALL</a> -->
-                    <!--CATEGORIES-->
-                    <!-- <li class="waves-effect list-shuffle"><a class="cate" href="#a" data-toggle="tab">UI Development</a></li>
-                        <li class="waves-effect list-shuffle"><a class="cate" href="#b" data-toggle="tab">UI Mockups</a></li> -->
-                    <li class="waves-effect list-shuffle">
-                        <a class="cate" href="#a" data-toggle="tab">Site Templates & Sample Apps</a>
-                    </li>
-                </ul>
-
-                <!--CATEGORIES CONTENT-->
-                <div class="tab-content">
-
-                    <!--All CATEGORIES-->
-                    <div id="all"></div>
-
-                    <!--CATEGORY 1-->
-                    <div id="a">
-                        <div class="row">
-                            <!--CATEGORY CONTENT ONE SMALL-->
-                            <div class="col-md-6 col-sm-6 col-xs-12 grid inLeft">
-                                <a href="https://www.parkerpen.com/en-US" target="_blank">
-                                    <figure class="port-effect-up">
-                                        <img src="images/portfolios/ParkerPen-min.png" loading="lazy" class="img-responsive"
-                                            alt="portfolio-demo" />
-                                        <figcaption>
-                                            <!-- <h2>Single <span> PAGE</span></h2> -->
-                                            <p>Parker E-Commerce website</p>
-                                            <!-- <a href="single-portfolio.html">View more</a> -->
-                                        </figcaption>
-                                    </figure>
-                                </a>
-                            </div>
-
-                            <!--CATEGORY CONTENT TWO SMALL-->
-                            <div class="col-md-6 col-sm-6 col-xs-12 grid inRight">
-                                <a href="https://izod.partnerbrands.com/en" target="_blank">
-                                    <figure class="port-effect-up">
-                                        <img src="images/portfolios/Izod-min.PNG" class="img-responsive"
-                                            alt="portfolio-demo" loading="lazy"/>
-                                        <figcaption>
-                                            <!-- <h2>Single <span> PAGE</span></h2> -->
-                                            <p>Heritage Brands - Van Heusen, Izod, styleBureau</p>
-                                            <!-- <a href="single-portfolio.html">View more</a> -->
-                                        </figcaption>
-                                    </figure>
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="row">
-                            <!--CATEGORY CONTENT THREE SMALL-->
-                            <div class="col-md-6 col-sm-6 col-xs-12 grid inLeft">
-                                <figure class="port-effect-up">
-                                    <img src="images/portfolios/TeamSoftware-min.png" class="img-responsive" loading="lazy"
-                                        alt="portfolio-demo" />
-                                    <figcaption>
-                                        <!-- <h2>Single <span> PAGE</span></h2> -->
-                                        <p>Team Software Executive Dashboard</p>
-                                        <!-- <a href="single-portfolio.html">View more</a> -->
-                                    </figcaption>
-                                </figure>
-                            </div>
-
-                            <!--CATEGORY CONTENT FOUR SMALL-->
-                            <div class="col-md-6 col-sm-6 col-xs-12 grid inRight">
-                                <figure class="port-effect-up">
-                                    <img src="images/portfolios/GuidedAdhoc-min.png" class="img-responsive"
-                                        alt="portfolio-demo" loading="lazy"/>
-                                    <figcaption>
-                                        <!-- <h2>Single <span> PAGE</span></h2> -->
-                                        <p>Self-Service Guided Ad-Hoc</p>
-                                        <!-- <a href="single-portfolio.html">View more</a> -->
-                                    </figcaption>
-                                </figure>
-                            </div>
-                        </div>
-
-                        <div class="row">
-                            <!--CATEGORY CONTENT FIVE SMALL-->
-                            <div class="col-md-6 col-sm-6 col-xs-12 grid inLeft">
-                                <figure class="port-effect-up">
-                                    <img src="images/portfolios/Apaas-Hiroc-min.png" class="img-responsive"
-                                        alt="portfolio-demo" loading="lazy"/>
-                                    <figcaption>
-                                        <!-- <h2>Single <span> PAGE</span></h2> -->
-                                        <p>Apaas-Hiroc - Data as a Service Project</p>
-                                        <!-- <a href="single-portfolio.html">View more</a> -->
-                                    </figcaption>
-                                </figure>
-                            </div>
-                            <!--CATEGORY CONTENT SIX SMALL-->
-                            <div class="col-md-6 col-sm-6 col-xs-12 grid inRight">
-                                <figure class="port-effect-up">
-                                    <img src="images/portfolios/HplusSport-min.png" class="img-responsive"
-                                        alt="portfolio-demo" loading="lazy"/>
-                                    <figcaption>
-                                        <!-- <h2>Single <span> PAGE</span></h2> -->
-                                        <p>Hplus Sport Ecommerce Website</p>
-                                        <!-- <a href="single-portfolio.html">View more</a> -->
-                                    </figcaption>
-                                </figure>
-                            </div>
-                        </div>
-
-                        <div class="row">
-                            <!--CATEGORY CONTENT SEVEN SMALL-->
-                            <div class="col-md-6 col-sm-6 col-xs-12 grid inLeft">
-                                <figure class="port-effect-up">
-                                    <img src="images/portfolios/CollegeScorecard-min.png" class="img-responsive"
-                                        alt="portfolio-demo" loading="lazy"/>
-                                    <figcaption>
-                                        <!-- <h2>Single <span> PAGE</span></h2> -->
-                                        <p>College Scorecard</p>
-                                        <!-- <a href="single-portfolio.html">View more</a> -->
-                                    </figcaption>
-                                </figure>
-                            </div>
-
-                            <!--CATEGORY CONTENT EIGHT SMALL-->
-                            <div class="col-md-6 col-sm-6 col-xs-12 grid inRight">
-                                <a href="https://schedule-meetings.herokuapp.com/#/login" target="_blank">
-                                    <figure class="port-effect-up">
-                                        <img src="images/portfolios/Mymeeting-min.png" class="img-responsive"
-                                            alt="portfolio-demo" loading="lazy"/>
-                                        <figcaption>
-                                            <!-- <h2>Single <span> PAGE</span></h2> -->
-                                            <p>My Meeting - A Data Driven App For Scheduling Meeting</p>
-                                            <!-- <a href="single-portfolio.html">View more</a> -->
-                                        </figcaption>
-                                    </figure>
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="row">
-                            <!--CATEGORY CONTENT NINE SMALL-->
-                            <div class="col-md-6 col-sm-6 col-xs-12 grid inLeft">
-                                <a href="https://github.com/sreegodavarthi" target="_blank">
-                                    <figure class="port-effect-up">
-                                        <img src="images/portfolios/Github-min.png" class="img-responsive"
-                                            alt="portfolio-demo" loading="lazy"/>
-                                        <figcaption>
-                                            <!-- <h2>Single <span> PAGE</span></h2> -->
-                                            <p>GitHub Repository</p>
-                                            <!-- <a href="single-portfolio.html">View more</a> -->
-                                        </figcaption>
-                                    </figure>
-                                </a>
-                            </div>
-                            <!--CATEGORY CONTENT TEN SMALL-->
-
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
-            <!--PORTFOLIOS ADD GALLERY BUTTON-->
-            <!-- <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
-                    <button id="add-more" class="center-block btn-large waves-effect"><i id="port-add-icon"
-                                                                                         class="fa fa-plus"></i>
-                    </button>
-                </div>
-            </div> -->
+    <section id="skills">
+      <div class="sec-head"><h2>Technical Skills</h2></div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <div class="chips">
+            <span class="chip">TypeScript</span>
+            <span class="chip">JavaScript (ES6+)</span>
+            <span class="chip">HTML5</span>
+            <span class="chip">CSS3</span>
+            <span class="chip">KQL (Kusto)</span>
+          </div>
         </div>
+        <div class="skill-group">
+          <h3>Frameworks &amp; Web Platform</h3>
+          <div class="chips">
+            <span class="chip">React</span>
+            <span class="chip">Redux / Redux-Saga</span>
+            <span class="chip">Node.js</span>
+            <span class="chip">Fluent UI</span>
+            <span class="chip">SafeFrame</span>
+            <span class="chip">VAST / VPAID Video SDKs</span>
+            <span class="chip">Web Components</span>
+          </div>
         </div>
+        <div class="skill-group">
+          <h3>Testing &amp; Quality</h3>
+          <div class="chips">
+            <span class="chip">Playwright (E2E / Smoke / A11y)</span>
+            <span class="chip">Jest</span>
+            <span class="chip">Cypress</span>
+            <span class="chip">React Testing Library</span>
+            <span class="chip">ESLint</span>
+            <span class="chip">WCAG / Accessibility Insights</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Cloud, Telemetry &amp; Tooling</h3>
+          <div class="chips">
+            <span class="chip">Azure Front Door</span>
+            <span class="chip">Azure Data Explorer (Kusto)</span>
+            <span class="chip">Azure Data Factory</span>
+            <span class="chip">Azure DevOps CI/CD</span>
+            <span class="chip">Webpack &amp; Nx</span>
+            <span class="chip">Docker &amp; Git</span>
+            <span class="chip">A/B Experimentation</span>
+            <span class="chip">AI Agent Tooling / MCP</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!--==========================================
-             TECH STUFF
-===========================================-->
-    <section id="pricing-table" class="section">
-        <div class="container">
-            <!--SECTION TITLE-->
-            <div class="section-title">
-                <h4 class="text-uppercase text-center">
-                    <img src="images/icons/lightning.png" alt="demo" loading="lazy">Tech Stuff</h4>
-            </div>
-            <!--PRICING TABLES-->
-            <div id="pricing-card" class="row">
-                <!--PRICING ONE-->
-                <div id="p-one" class="col-md-4 col-sm-4 col-xs-12">
-                    <div class="pricing">
-                        <div class="card">
-                            <!--PRICING TOP-->
-                            <div class="pricing-top">
-
-                                <span>Web Technologies</span>
-                            </div>
-                            <!--PRICING DETAILS-->
-                            <div class="pricing-bottom text-center text-capitalize" style="padding-bottom: 10px;">
-                                <ul style="text-transform: initial;">
-                                    <li>React/Redux</li>
-                                    <li>HTML5</li>
-                                    <li>CSS3</li>
-                                    <li>JavaScript</li>
-                                    <li>jQuery</li>
-                                    <li>Bootstrap3</li>
-                                    <li>Angular</li>
-                                    <li>Node.js</li>
-                                    <li>D3.js</li>
-                                    <li>LESS/SASS</li>
-                                    <li>Cypress</li>
-                                    <li>Jest</li>
-                                    <li>Enzyme</li>
-                                    <li>React Testing Library</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!--PRICING TWO-->
-                <div id="p-three" class="col-md-4 col-sm-4 col-xs-12">
-                    <div class="pricing">
-                        <div class="card">
-                            <!--PRICING TOP-->
-                            <div class="pricing-top">
-                                <span>Tools</span>
-                            </div>
-                            <!--PRICING DETAILS-->
-                            <div class="pricing-bottom text-center text-capitalize" style="padding-bottom: 10px;">
-                                <ul style="text-transform: initial;">
-                                    <li>Postman</li>
-                                    <li>Splunk</li>
-                                    <li>Kibana</li>
-                                    <li>Git</li>
-                                    <li>Stash</li>
-                                    <li>Bitbucket</li>
-                                    <li>JIRA</li>
-                                    <li>Confluence</li>
-                                    <li>Adobe Photoshop</li>
-                                    <li>Invision</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!--PRICING THREE-->
-                <div id="p-two" class="col-md-4 col-sm-4 col-xs-12">
-                    <div class="pricing">
-                        <div class="card">
-                            <!--PRICING TOP-->
-                            <div class="pricing-top">
-                                <span>Random Facts</span>
-                            </div>
-                            <!--PRICING DETAILS-->
-                            <div class="pricing-bottom text-center text-capitalize" style="padding-bottom: 10px;">
-                                <ul style="text-transform: initial;">
-                                    <li>I am a fun loving guy</li>
-                                    <li>I am a music lover</li>
-                                    <li>I like spending time in woods</li>
-                                    <li>I paint in my pass time</li>
-                                    <!-- <li>Steve Jobs and Elon Musk are the ones I lookup to</li> -->
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+    <section id="education">
+      <div class="sec-head"><h2>Education</h2></div>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="school">Colorado State University</div>
+          <div class="degree">M.S. in Computer Engineering</div>
+          <div class="loc">Dec 2015 &middot; Fort Collins, CO</div>
         </div>
+        <div class="edu-card">
+          <div class="school">Jawaharlal Nehru Technological University</div>
+          <div class="degree">B.S. in Electronics &amp; Communication Engineering</div>
+          <div class="loc">Aug 2013 &middot; Kakinada, India</div>
+        </div>
+      </div>
     </section>
 
-
-    <!--==========================================
-                   INTEREST
-===========================================-->
-    <section id="interest" class="section">
-        <div class="container">
-            <!-- SECTION TITLE -->
-            <div class="section-title">
-                <h4 class="text-uppercase text-center">
-                    <img src="images/icons/heart.png" alt="demo" loading="lazy">Interest</h4>
-            </div>
-
-            <div id="interest-card" class="card">
-                <!--INTEREST TEXT-->
-                <div class="card-content">
-                    <p>
-                        First of all I love music, pop music is my favorite. Love watching cricket, movies and playing
-                        badminton with my buddies. I spend quite a lot of time in painting and reading books, these
-                        keeps me fresh for working environment.
-                    </p>
-                </div>
-
-                <!--INTEREST ICONS-->
-                <div class="row no-gutters">
-
-                    <!--INTEREST ICON ONE-->
-                    <div class="col-md-2 col-sm-4 col-xs-6  box text-center">
-                        <div class="interest-icon">
-                            <i class="fa fa-music"></i>
-                            <span>Music</span>
-                        </div>
-                    </div>
-                    <!--INTEREST ICON TWO-->
-                    <div class="col-md-2 col-sm-4 col-xs-6 box text-center">
-                        <div class="interest-icon-even">
-                            <i class="fa fa-gamepad"></i>
-                            <span>Gaming</span>
-                        </div>
-                    </div>
-                    <!--INTEREST ICON THREE-->
-                    <div class="col-md-2 col-sm-4 col-xs-6 box text-center">
-                        <div class="interest-icon">
-                            <i class="fa fa-paint-brush"></i>
-                            <span>Painting</span>
-                        </div>
-                    </div>
-                    <!--INTEREST ICON FOUR-->
-                    <div class="col-md-2 col-sm-4 col-xs-6 box text-center">
-                        <div class="interest-icon-even">
-                            <i class="fa fa-futbol-o"></i>
-                            <span>Cricket</span>
-                        </div>
-                    </div>
-                    <!--INTEREST ICON FIVE-->
-                    <div class="col-md-2 col-sm-4 col-xs-6 box text-center">
-                        <div class="interest-icon">
-                            <i class="fa fa-plane"></i>
-                            <span>Traveling</span>
-                        </div>
-                    </div>
-                    <!--INTEREST ICON SIX-->
-                    <div class="col-md-2 col-sm-4 col-xs-6 box text-center">
-                        <div class="interest-icon-even">
-                            <i class="fa fa-film"></i>
-                            <span>Movies</span>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
+    <section class="contact-card" id="contact">
+      <div>
+        <h2>Let's connect</h2>
+        <p>Charlotte, NC &middot; Open to technical discussions and engineering leadership opportunities.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:sreecsu@gmail.com">sreecsu@gmail.com</a>
+        <a href="https://www.linkedin.com/in/sreegodavarthi/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sreegodavarthi" target="_blank" rel="noopener">GitHub</a>
+        <a href="files/Resume_Sree.pdf" target="_blank" rel="noopener">Resume PDF</a>
+      </div>
     </section>
 
-
-    <!--==========================================
-                  CONTACT
-===========================================-->
-    <section id="contact" class="section">
-        <div class="container">
-            <!-- SECTION TITLE -->
-            <div class="section-title">
-                <h4 class="text-uppercase text-center">
-                    <img src="images/icons/envelope.png" alt="demo">Contact</h4>
-            </div>
-            <div class="row">
-                <div id="contact-card" class="col-md-5 col-sm-12 col-xs-12">
-                    <!-- CONTACT FORM -->
-                    <div class="card">
-                        <div class="card-content">
-                            <form id="contact-form" name="c-form">
-                                <!-- NAME -->
-                                <div class="input-field">
-                                    <input id="first_name" type="text" class="validate" name="first_name" required>
-                                    <label for="first_name">Name</label>
-                                </div>
-                                <!--SUBJECT-->
-                                <div class="input-field">
-                                    <input id="sub" type="text" class="validate" name="sub">
-                                    <label for="sub">Subject</label>
-                                </div>
-                                <!--EMAIL-->
-                                <div class="input-field">
-                                    <input id="email" type="email" class="validate" name="email" required>
-                                    <label for="email">Email</label>
-                                </div>
-                                <!--MESSAGE-->
-                                <div class="input-field">
-                                    <textarea id="textarea1" class="materialize-textarea" name="message"
-                                        required></textarea>
-                                    <label for="textarea1">Message</label>
-                                </div>
-                                <!-- SEND BUTTON -->
-                                <div class="contact-send">
-                                    <button id="submit" name="contactSubmit" type="submit" value="Submit"
-                                        class="btn waves-effect">Send
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
-                        <!--FORM LOADER-->
-                        <div id="form-loader" class="progress is-hidden">
-                            <div class="indeterminate"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-7 col-sm-12 col-xs-12">
-                    <!-- CONTACT MAP -->
-                    <div id="map-card" class="card">
-                        <!-- MAP -->
-                        <div id="myMap"></div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!--==========================================
-                     SCROLL TO TOP
-===========================================-->
-    <div id="scroll-top">
-        <div id="scrollup">
-            <i class="fa fa-angle-up"></i>
-        </div>
-    </div>
-
-
-    <!--==========================================
-                  SCRIPTS
-===========================================-->
-    <script src="javascript/vendors/jquery-2.1.3.min.js"></script>
-    <script src="javascript/vendors/bootstrap.min.js"></script>
-    <script src="javascript/vendors/materialize.min.js"></script>
-    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCqQ1pfvIQ-BgajbYyNFhY-b7nXkRgAMnE"></script>
-    <script src="javascript/vendors/markerwithlabel.min.js"></script>
-    <!-- <script src="javascript/vendors/retina.min.js"></script> -->
-    <script src="javascript/vendors/scrollreveal.min.js"></script>
-    <script src="javascript/vendors/swiper.jquery.min.js"></script>
-    <script src="javascript/vendors/jquery.magnific-popup.min.js"></script>
-    <script src="javascript/custom.js"></script>
+    <footer>&copy; 2026 Sree Godavarthi</footer>
+  </main>
 
 </body>
-
 </html>
