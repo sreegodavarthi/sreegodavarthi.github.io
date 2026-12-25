@@ -3,22 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sree Godavarthi — Senior Software Engineer</title>
-  <meta name="description" content="Sree Godavarthi — Senior Software Engineer at Microsoft building high-scale web SDKs, video advertising platforms, browser security, and front-end infrastructure.">
+  <title>Sree Godavarthi, Senior Software Engineer</title>
+  <meta name="description" content="Sree Godavarthi is a senior software engineer at Microsoft who builds web SDKs, video ad players, and front-end infrastructure.">
   <link rel="icon" href="images/site/fav-icon.png">
   <link rel="apple-touch-icon" href="images/site/apple-touch-icon.png">
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
+      --bg: #ffffff;
+      --text: #1a1a1a;
+      --muted: #595959;
+      --border: #e0e0e0;
       --accent: #0b5cad;
-      --accent-soft: #eff6ff;
-      --accent-border: #bfdbfe;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.04);
-      --radius: 12px;
+      --accent-hover: #094584;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -27,306 +23,95 @@
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 15.5px;
-      line-height: 1.62;
-      -webkit-font-smoothing: antialiased;
+      font-size: 16px;
+      line-height: 1.6;
     }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+    h1, h2, h3, p, ul, dl, dd { margin: 0; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: var(--accent-hover); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-    /* Nav */
     .nav {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
+      z-index: 1;
+      background: var(--bg);
       border-bottom: 1px solid var(--border);
     }
+    .nav-inner, main {
+      max-width: 768px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
     .nav-inner {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 12px 24px;
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      column-gap: 24px;
+      padding-top: 8px;
+      padding-bottom: 8px;
     }
-    .brand {
-      font-weight: 700;
-      font-size: 16px;
+    .nav a {
+      padding: 4px 0;
       color: var(--text);
-      letter-spacing: -0.2px;
+      text-decoration: none;
     }
-    .brand:hover { text-decoration: none; color: var(--accent); }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      font-size: 14px;
-      font-weight: 500;
-    }
-    .nav-links a { color: var(--muted); }
-    .nav-links a:hover { color: var(--accent); text-decoration: none; }
-    .nav-cta {
-      background: var(--accent);
-      color: #fff !important;
-      padding: 7px 14px;
-      border-radius: 7px;
-      font-weight: 600;
-      font-size: 13.5px;
-    }
-    .nav-cta:hover { opacity: 0.92; text-decoration: none; }
+    .nav a:hover { text-decoration: underline; }
+    .brand { font-weight: 600; }
+    .nav-links { display: flex; gap: 20px; font-size: 15px; }
 
-    /* Layout */
-    main {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 36px 24px 72px;
-      display: flex;
-      flex-direction: column;
-      gap: 44px;
-    }
+    main { padding-top: 64px; padding-bottom: 80px; }
+    section + section { margin-top: 64px; }
+    section { scroll-margin-top: 88px; }
 
-    /* Hero */
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: var(--shadow);
-      padding: 36px 40px;
-    }
-    .eyebrow {
-      display: inline-block;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    h1 {
-      margin: 0 0 6px;
-      font-size: 32px;
-      line-height: 1.15;
-      letter-spacing: -0.6px;
-    }
-    .subtitle {
-      margin: 0 0 14px;
-      font-size: 16px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-    .bio {
-      margin: 0 0 22px;
-      color: #334155;
-      font-size: 15.5px;
-    }
+    h1 { font-size: 36px; line-height: 1.2; letter-spacing: -0.02em; }
+    h2 { margin-bottom: 24px; font-size: 24px; line-height: 1.3; }
+    h3 { font-size: 18px; line-height: 1.4; }
+
+    .subtitle { margin-top: 4px; font-size: 18px; color: var(--muted); }
+    .bio { margin-top: 20px; }
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-    }
-    .btn {
-      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 9px 16px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      transition: border-color 0.15s, background 0.15s;
+      gap: 12px 24px;
+      margin-top: 28px;
     }
-    .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .btn.primary:hover { opacity: 0.92; color: #fff; }
-
-    /* Stats */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-    .stat {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-    }
-    .stat-num {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1.2;
-      margin-bottom: 4px;
-    }
-    .stat-label {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-
-    /* Sections */
-    .sec-head {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 0 0 18px;
-    }
-    .sec-head h2 {
-      margin: 0;
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-    }
-    .sec-head::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-
-    /* Experience cards */
-    .stack { display: flex; flex-direction: column; gap: 18px; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 24px 28px;
-    }
-    .card.featured { border-left: 4px solid var(--accent); }
-    .role-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-    .company { font-size: 18px; font-weight: 700; color: var(--text); }
-    .meta { font-size: 13.5px; color: var(--muted); font-weight: 500; }
-    .role-title {
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--accent);
-      margin: 0 0 14px;
-    }
-    .card ul { margin: 0; padding-left: 18px; }
-    .card li { margin: 0 0 8px; color: #334155; }
-    .card li:last-child { margin-bottom: 0; }
-    .card li strong { color: var(--text); }
-
-    .earlier-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-    .mini-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-    }
-    .mini-card .co { font-weight: 700; font-size: 14.5px; color: var(--text); }
-    .mini-card .ro { font-size: 13px; color: var(--accent); font-weight: 600; margin: 2px 0; }
-    .mini-card .dt { font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
-    .mini-card p { margin: 0; font-size: 13px; color: #475569; line-height: 1.45; }
-
-    /* Skills */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-    .skill-group {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-    }
-    .skill-group h3 {
-      margin: 0 0 10px;
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--accent);
-    }
-    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
-    .chip {
-      font-size: 13px;
-      font-weight: 500;
-      color: #1e293b;
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    /* Education */
-    .edu-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-    .edu-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 22px;
-      box-shadow: var(--shadow);
-    }
-    .edu-card .school { font-weight: 700; font-size: 15.5px; }
-    .edu-card .degree { color: var(--accent); font-weight: 600; font-size: 14px; margin: 3px 0; }
-    .edu-card .loc { font-size: 13px; color: var(--muted); }
-
-    /* Footer / Contact */
-    .contact-card {
-      background: linear-gradient(135deg, #0b5cad 0%, #094584 100%);
+    .actions a { padding: 8px 0; }
+    .actions .primary {
+      padding: 8px 18px;
+      border-radius: 6px;
+      background: var(--accent);
       color: #fff;
-      border-radius: 16px;
-      padding: 28px 32px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-    .contact-card h2 { margin: 0 0 4px; font-size: 20px; }
-    .contact-card p { margin: 0; color: #dbeafe; font-size: 14.5px; }
-    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
-    .contact-links a {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 14px;
       font-weight: 600;
+      text-decoration: none;
     }
-    .contact-links a:hover { background: #fff; color: var(--accent); text-decoration: none; }
-    footer {
-      text-align: center;
-      font-size: 13px;
-      color: var(--muted);
-      padding-bottom: 12px;
-    }
+    .actions .primary:hover { background: var(--accent-hover); }
 
-    @media (max-width: 780px) {
-      .hero { padding: 26px 22px; }
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      .skills-grid, .edu-grid, .earlier-grid { grid-template-columns: 1fr; }
-      .card { padding: 20px; }
+    .entry + .entry { margin-top: 36px; }
+    .meta { color: var(--muted); font-size: 15px; }
+    .entry ul { margin-top: 12px; padding-left: 20px; }
+    .entry li + li { margin-top: 8px; }
+    .entry .summary { margin-top: 8px; }
+
+    .skills > div {
+      display: grid;
+      grid-template-columns: 176px 1fr;
+      gap: 24px;
+    }
+    .skills > div + div { margin-top: 16px; }
+    .skills dt { font-weight: 600; }
+
+    @media (max-width: 600px) {
+      main { padding-top: 40px; padding-bottom: 56px; }
+      section + section { margin-top: 48px; }
+      section { scroll-margin-top: 112px; }
+      h1 { font-size: 32px; }
+      .skills > div { grid-template-columns: 1fr; gap: 2px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
@@ -339,186 +124,104 @@
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
-        <a class="nav-cta" href="files/Resume_Sree.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
       </div>
     </div>
   </nav>
 
   <main>
-    <section class="hero" id="about">
-      <span class="eyebrow">Senior Software Engineer &middot; Charlotte, NC</span>
+    <section id="about">
       <h1>Sree Godavarthi</h1>
-      <p class="subtitle">Web SDKs, Video Advertising Platforms &amp; Front-End Architecture at Microsoft</p>
-      <p class="bio">
-        Senior Software Engineer with 10+ years of experience building high-scale web SDKs, video advertising players, browser security sandboxes, and observability platforms. Currently leading core Ad SDK initiatives at Microsoft across MSN, Outlook, and Windows — previously led front-end delivery for Lowe's Point-of-Sale checkout across 15,000+ registers.
-      </p>
-      <div class="actions">
-        <a class="btn primary" href="files/Resume_Sree.pdf" target="_blank" rel="noopener">Download Resume</a>
-        <a class="btn" href="https://www.linkedin.com/in/sreegodavarthi/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/sreegodavarthi" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="mailto:sreecsu@gmail.com">sreecsu@gmail.com</a>
-      </div>
-    </section>
-
-    <section class="stats" aria-label="Career highlights">
-      <div class="stat">
-        <div class="stat-num">10+ Years</div>
-        <div class="stat-label">Web SDK, Front-End &amp; Platform Engineering</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">Microsoft</div>
-        <div class="stat-label">Senior Software Engineer (2021 &ndash; Present)</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">15,000+</div>
-        <div class="stat-label">POS Registers Deployed Across 1,800+ Lowe's Stores</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">M.S.</div>
-        <div class="stat-label">Computer Engineering, Colorado State University</div>
+      <p class="subtitle">Senior software engineer at Microsoft in Charlotte, NC</p>
+      <p class="bio">I build the web SDKs that show ads on MSN, Outlook, and Windows. Over 10+ years I've worked on video players, browser security, monitoring, and the checkout system used in Lowe's stores.</p>
+      <div class="actions" id="contact">
+        <a class="primary" href="files/Resume_Sree.pdf" target="_blank" rel="noopener">View resume (PDF)</a>
+        <a href="mailto:sreecsu@gmail.com">sreecsu@gmail.com</a>
+        <a href="https://www.linkedin.com/in/sreegodavarthi/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sreegodavarthi" target="_blank" rel="noopener">GitHub</a>
       </div>
     </section>
 
     <section id="experience">
-      <div class="sec-head"><h2>Experience</h2></div>
-      <div class="stack">
+      <h2>Experience</h2>
 
-        <article class="card featured">
-          <div class="role-head">
-            <span class="company">Microsoft</span>
-            <span class="meta">Dec 2021 &ndash; Present &middot; Charlotte, NC</span>
-          </div>
-          <p class="role-title">Senior Software Engineer &mdash; Microsoft Advertising (Ad SDKs &amp; Retail Media)</p>
-          <ul>
-            <li><strong>TypeScript Modernization &amp; CI Quality Gates:</strong> Led the end-to-end JavaScript-to-TypeScript migration of a flagship web ad SDK (60+ modules) with zero production regressions — eliminating all explicit <code>any</code> types and suppression directives, uncovering 20 latent runtime bugs, and building a config-driven CI regression ratchet adopted across the monorepo.</li>
-            <li><strong>Video Advertising &amp; Headless Playback:</strong> Embedded a modern HTML5 video ad player (VAST) into the core web SDK with a headless playback API so publisher apps render video ads seamlessly inside native feeds; migrated legacy video ad formats into a unified monorepo with automated cross-browser Playwright E2E and smoke coverage.</li>
-            <li><strong>Browser Security &amp; SafeFrame Isolation:</strong> Partnered across teams to restore cross-origin malicious-ad blocking inside sandboxed SafeFrame iframes with real-time anomaly alerting; tightened iframe sandbox permissions with usage telemetry and led security threat-model reviews for third-party web ad integrations.</li>
-            <li><strong>CDN, Experimentation &amp; Performance Observability:</strong> Migrated core SDK asset delivery to Azure Front Door with server-side A/B experimentation and per-placement flight attribution; built per-render blank-ad detection (browser paint signals, frame geometry, IntersectionObserver v2) and full-funnel latency and error dashboards (Azure Data Explorer / Data Factory); rolled out versioned CDN URLs across all monorepo SDKs.</li>
-            <li><strong>SDK Launches, Accessibility &amp; Engineering Leadership:</strong> Built and launched new self-serve publisher and display-renderer SDKs, standardized cross-SDK viewability and ad-verification rollouts, championed automated WCAG CI compliance across every SDK via Accessibility Insights, built AI developer tooling and led org-wide technical deep-dives, served as primary on-call incident commander, and conducted 14+ Senior SWE interviews.</li>
-            <li><strong>Retail Media (Earlier at Microsoft):</strong> Shipped bid-modifier, multi-timezone campaign scheduling, budget-pacing, and Fluent UI dashboard features for enterprise retail advertisers.</li>
-          </ul>
-        </article>
+      <article class="entry">
+        <h3>Senior Software Engineer, Microsoft</h3>
+        <p class="meta">Dec 2021 to present, Charlotte, NC</p>
+        <ul>
+          <li>Led the JavaScript-to-TypeScript migration of a flagship web ad SDK (60+ modules) with no production regressions. The work uncovered 20 hidden bugs and added a CI check now used across the monorepo.</li>
+          <li>Added an HTML5 video ad player to the SDK, with an API that lets publisher apps show video ads inside their own feeds.</li>
+          <li>Worked across teams to restore blocking of malicious ads inside sandboxed iframes, with real-time alerts.</li>
+          <li>Moved SDK delivery to Azure Front Door with server-side A/B testing, and built blank-ad detection and dashboards for latency and errors.</li>
+          <li>Built and launched two SDKs, one for self-serve publishers and one for rendering display ads.</li>
+          <li>Championed automated accessibility checks in CI for every SDK.</li>
+          <li>Served as primary on-call incident commander and conducted 14+ senior engineer interviews.</li>
+          <li>Earlier, in retail media, shipped bid modifiers, campaign scheduling across time zones, and budget pacing for enterprise advertisers.</li>
+        </ul>
+      </article>
 
-        <article class="card">
-          <div class="role-head">
-            <span class="company">Lowe's Companies, Inc.</span>
-            <span class="meta">Sep 2018 &ndash; Nov 2021 &middot; Charlotte, NC</span>
-          </div>
-          <p class="role-title">Front-End Engineer (UI Lead) &mdash; Cart &amp; Checkout Point of Sale</p>
-          <ul>
-            <li>Core founding engineer on a 4-person proof-of-concept team that scaled to 50+ engineers; led a 10-developer onsite and offshore front-end team deploying the web POS checkout application across <strong>15,000+ registers in 1,800+ stores</strong>.</li>
-            <li>Built a hardware emulator UI enabling automated testing and rapid local development, reducing production release cycles from <strong>2 months to 2 weeks</strong>.</li>
-            <li>Refactored application state management with Redux-Saga for long-term maintainability and built a shared client-side telemetry logging library routing events across downstream systems.</li>
-          </ul>
-        </article>
+      <article class="entry">
+        <h3>Front-End Engineer (UI Lead), Lowe's</h3>
+        <p class="meta">Sep 2018 to Nov 2021, Charlotte, NC</p>
+        <ul>
+          <li>Led 10 front-end developers delivering the web checkout used on 15,000+ registers in 1,800+ stores.</li>
+          <li>Joined as one of four engineers on the proof of concept, which grew to a team of 50+.</li>
+          <li>Built a hardware emulator for automated testing and local development, cutting release cycles from 2 months to 2 weeks.</li>
+          <li>Moved state management to Redux-Saga and built a shared logging library.</li>
+        </ul>
+      </article>
 
-        <div class="earlier-grid" aria-label="Earlier experience">
-          <div class="mini-card">
-            <div class="co">SapientRazorfish</div>
-            <div class="ro">Senior UI Engineer</div>
-            <div class="dt">Mar 2018 &ndash; Aug 2018 &middot; New York, NY</div>
-            <p>Built mobile-first responsive e-commerce web components for PVH Heritage Brands (izod.com).</p>
-          </div>
-          <div class="mini-card">
-            <div class="co">Newell Brands</div>
-            <div class="ro">UI Developer</div>
-            <div class="dt">Mar 2017 &ndash; Feb 2018 &middot; Hoboken, NJ</div>
-            <p>Revamped parkerpen.com (200K+ monthly visitors), responsive email templates, and WCAG/ADA compliance.</p>
-          </div>
-          <div class="mini-card">
-            <div class="co">American Express</div>
-            <div class="ro">UI Developer</div>
-            <div class="dt">May 2016 &ndash; Mar 2017 &middot; Phoenix, AZ</div>
-            <p>Built responsive web UI (AngularJS, Node.js, HTML5/CSS3) for a merchant Data-as-a-Service platform.</p>
-          </div>
-        </div>
+      <article class="entry">
+        <h3>Senior UI Engineer, SapientRazorfish</h3>
+        <p class="meta">Mar 2018 to Aug 2018, New York, NY</p>
+        <p class="summary">Built mobile-first e-commerce components for izod.com, a PVH brand.</p>
+      </article>
 
-      </div>
+      <article class="entry">
+        <h3>UI Developer, Newell Brands</h3>
+        <p class="meta">Mar 2017 to Feb 2018, Hoboken, NJ</p>
+        <p class="summary">Revamped parkerpen.com (200K+ monthly visitors), built responsive email templates, and worked on accessibility compliance.</p>
+      </article>
+
+      <article class="entry">
+        <h3>UI Developer, American Express</h3>
+        <p class="meta">May 2016 to Mar 2017, Phoenix, AZ</p>
+        <p class="summary">Built the web interface for a merchant data platform with AngularJS and Node.js.</p>
+      </article>
     </section>
 
     <section id="skills">
-      <div class="sec-head"><h2>Technical Skills</h2></div>
-      <div class="skills-grid">
-        <div class="skill-group">
-          <h3>Languages</h3>
-          <div class="chips">
-            <span class="chip">TypeScript</span>
-            <span class="chip">JavaScript (ES6+)</span>
-            <span class="chip">HTML5</span>
-            <span class="chip">CSS3</span>
-            <span class="chip">KQL (Kusto)</span>
-          </div>
+      <h2>Skills</h2>
+      <dl class="skills">
+        <div>
+          <dt>Languages</dt>
+          <dd>TypeScript, JavaScript, HTML, CSS, KQL</dd>
         </div>
-        <div class="skill-group">
-          <h3>Frameworks &amp; Web Platform</h3>
-          <div class="chips">
-            <span class="chip">React</span>
-            <span class="chip">Redux / Redux-Saga</span>
-            <span class="chip">Node.js</span>
-            <span class="chip">Fluent UI</span>
-            <span class="chip">SafeFrame</span>
-            <span class="chip">VAST / VPAID Video SDKs</span>
-            <span class="chip">Web Components</span>
-          </div>
+        <div>
+          <dt>Web</dt>
+          <dd>React, Redux, Redux-Saga, Node.js, Fluent UI, Web Components, SafeFrame, VAST, VPAID</dd>
         </div>
-        <div class="skill-group">
-          <h3>Testing &amp; Quality</h3>
-          <div class="chips">
-            <span class="chip">Playwright (E2E / Smoke / A11y)</span>
-            <span class="chip">Jest</span>
-            <span class="chip">Cypress</span>
-            <span class="chip">React Testing Library</span>
-            <span class="chip">ESLint</span>
-            <span class="chip">WCAG / Accessibility Insights</span>
-          </div>
+        <div>
+          <dt>Testing</dt>
+          <dd>Playwright, Jest, Cypress, React Testing Library, ESLint, Accessibility Insights (WCAG)</dd>
         </div>
-        <div class="skill-group">
-          <h3>Cloud, Telemetry &amp; Tooling</h3>
-          <div class="chips">
-            <span class="chip">Azure Front Door</span>
-            <span class="chip">Azure Data Explorer (Kusto)</span>
-            <span class="chip">Azure Data Factory</span>
-            <span class="chip">Azure DevOps CI/CD</span>
-            <span class="chip">Webpack &amp; Nx</span>
-            <span class="chip">Docker &amp; Git</span>
-            <span class="chip">A/B Experimentation</span>
-            <span class="chip">AI Agent Tooling / MCP</span>
-          </div>
+        <div>
+          <dt>Cloud and tools</dt>
+          <dd>Azure Front Door, Azure Data Explorer, Azure Data Factory, Azure DevOps, Webpack, Nx, Docker, Git, A/B testing, AI agent tooling, MCP</dd>
         </div>
-      </div>
+      </dl>
     </section>
 
     <section id="education">
-      <div class="sec-head"><h2>Education</h2></div>
-      <div class="edu-grid">
-        <div class="edu-card">
-          <div class="school">Colorado State University</div>
-          <div class="degree">M.S. in Computer Engineering</div>
-          <div class="loc">Dec 2015 &middot; Fort Collins, CO</div>
-        </div>
-        <div class="edu-card">
-          <div class="school">Jawaharlal Nehru Technological University</div>
-          <div class="degree">B.S. in Electronics &amp; Communication Engineering</div>
-          <div class="loc">Aug 2013 &middot; Kakinada, India</div>
-        </div>
-      </div>
+      <h2>Education</h2>
+      <article class="entry">
+        <h3>M.S. in Computer Engineering, Colorado State University</h3>
+        <p class="meta">Dec 2015, Fort Collins, CO</p>
+      </article>
+      <article class="entry">
+        <h3>B.S. in Electronics and Communication Engineering, Jawaharlal Nehru Technological University</h3>
+        <p class="meta">Aug 2013, Kakinada, India</p>
+      </article>
     </section>
-
-    <section class="contact-card" id="contact">
-      <div>
-        <h2>Let's connect</h2>
-        <p>Charlotte, NC &middot; Open to technical discussions and engineering leadership opportunities.</p>
-      </div>
-      <div class="contact-links">
-        <a href="mailto:sreecsu@gmail.com">sreecsu@gmail.com</a>
-        <a href="https://www.linkedin.com/in/sreegodavarthi/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/sreegodavarthi" target="_blank" rel="noopener">GitHub</a>
-        <a href="files/Resume_Sree.pdf" target="_blank" rel="noopener">Resume PDF</a>
-      </div>
-    </section>
-
-    <footer>&copy; 2026 Sree Godavarthi</footer>
   </main>
 
 </body>
